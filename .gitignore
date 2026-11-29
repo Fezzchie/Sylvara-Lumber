@@ -1,0 +1,16 @@
+.idea
+debug
+__pycache__
+main.build
+main.dist
+main.onefile-build
+main.exe
+dist
+build
+DigTool.Spec
+custom_patterns.json
+.vscode
+.vs
+backup
+env
+dig_tool.egg-info
