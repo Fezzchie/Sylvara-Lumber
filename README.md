@@ -38,12 +38,6 @@ Sylvara Auto Cutting focuses on achieving significant accuracy during the miniga
 
 and much more!
 
-## 📷 Showcase
-
-![Showcase Example 1](assets/showcase_1.jpg)
-![Showcase Example 2](assets/showcase_2.png)
-![Showcase Example 3](assets/showcase_3.png)
-
 ## 📦 Installation 
 
 ### 1. Quick Start (Recommended)
