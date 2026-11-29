@@ -678,16 +678,19 @@ class DigTool:
                         if get_param(self, "otsu_adaptive_area"):
                             area_percentile = get_param(self, "otsu_area_percentile")
                             morph_kernel = get_param(self, "otsu_morph_kernel_size")
+                            invert_mask = get_param(self, "otsu_invert_mask")
                             final_mask, threshold_value = detect_by_otsu_adaptive_area(
                                 hsv,
                                 area_percentile=area_percentile,
                                 morph_kernel_size=morph_kernel,
+                                invert_mask=invert_mask,
                             )
                             detection_info = {
                                 "method": "Otsu (Adaptive)",
                                 "threshold": threshold_value,
                                 "area_percentile": area_percentile,
                                 "morph_kernel": morph_kernel,
+                                "invert_mask": invert_mask,
                             }
                         else:
                             min_area = get_param(self, "otsu_min_area")
@@ -705,12 +708,14 @@ class DigTool:
                                 except (ValueError, TypeError):
                                     max_area = None
                             morph_kernel = get_param(self, "otsu_morph_kernel_size")
+                            invert_mask = get_param(self, "otsu_invert_mask")
                             final_mask, threshold_value = (
                                 detect_by_otsu_with_area_filter(
                                     hsv,
                                     min_area=min_area,
                                     max_area=max_area,
                                     morph_kernel_size=morph_kernel,
+                                    invert_mask=invert_mask,
                                 )
                             )
                             detection_info = {
@@ -721,6 +726,7 @@ class DigTool:
                                     max_area if max_area is not None else "Unlimited"
                                 ),
                                 "morph_kernel": morph_kernel,
+                                "invert_mask": invert_mask,
                             }
                     else:
                         saturation = hsv[:, :, 1]

@@ -1067,6 +1067,7 @@ class MainWindow:
                               self.otsu_dependent_widgets, 'otsu')
         create_checkbox_param(otsu_subsection.content, "Disable Color Lock", 'otsu_disable_color_lock',
                               self.otsu_dependent_widgets, 'otsu')
+        create_checkbox_param(otsu_subsection.content, "Invert Mask (Detect Black Areas)", 'otsu_invert_mask')
         create_dual_param_entry(otsu_subsection.content, "Min Area (pixels):", 'otsu_min_area',
                                "Max Area (pixels):", 'otsu_max_area',
                                self.otsu_dependent_widgets, 'otsu')

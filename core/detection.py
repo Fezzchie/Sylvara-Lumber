@@ -10,7 +10,7 @@ def detect_by_saturation(hsv, saturation_threshold):
 
 
 def detect_by_otsu_with_area_filter(
-    hsv, min_area=50, max_area=None, morph_kernel_size=3
+    hsv, min_area=50, max_area=None, morph_kernel_size=3, invert_mask=False
 ):
     # Extract saturation channel
     saturation = hsv[:, :, 1]
@@ -19,6 +19,9 @@ def detect_by_otsu_with_area_filter(
     threshold_value, otsu_mask = cv2.threshold(
         saturation, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU
     )
+
+    if invert_mask:
+        otsu_mask = cv2.bitwise_not(otsu_mask)
 
     # Optional: Apply morphological operations to clean up the mask
     if morph_kernel_size > 0:
@@ -54,13 +57,18 @@ def detect_by_otsu_with_area_filter(
     return otsu_mask, threshold_value
 
 
-def detect_by_otsu_adaptive_area(hsv, area_percentile=0.1, morph_kernel_size=3):
+def detect_by_otsu_adaptive_area(
+    hsv, area_percentile=0.1, morph_kernel_size=3, invert_mask=False
+):
     height, width = hsv.shape[:2]
     image_area = height * width
     min_area = int(image_area * (area_percentile / 100.0))
 
     return detect_by_otsu_with_area_filter(
-        hsv, min_area=min_area, morph_kernel_size=morph_kernel_size
+        hsv,
+        min_area=min_area,
+        morph_kernel_size=morph_kernel_size,
+        invert_mask=invert_mask,
     )
 
 
